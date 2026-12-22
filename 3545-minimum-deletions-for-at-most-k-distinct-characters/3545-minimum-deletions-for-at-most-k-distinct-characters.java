@@ -21,6 +21,7 @@ class Solution {
         while(size>k){
             cnt += list.remove(i);
             size--;
+        
         }
         return cnt;
     }
