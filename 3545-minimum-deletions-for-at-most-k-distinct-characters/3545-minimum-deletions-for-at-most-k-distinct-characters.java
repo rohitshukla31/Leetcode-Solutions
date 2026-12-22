@@ -15,11 +15,11 @@ class Solution {
             }
         }
 
-        int i=0;
+        //int i=0;
         int cnt = 0;
 
         while(size>k){
-            cnt += list.remove(i);
+            cnt += list.remove(0);
             size--;
         
         }
