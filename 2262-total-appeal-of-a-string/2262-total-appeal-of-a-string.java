@@ -8,7 +8,7 @@ class Solution {
             int idx = s.charAt(i) - 'a';
             int lastidx = last[idx];
 
-            appeal += (1L)*(i-lastidx)*(s.length()-i);
+            appeal += (long)(i-lastidx)*(s.length()-i);
             last[idx] = i; 
         }
         return appeal;
