@@ -14,19 +14,32 @@
  * }
  */
 class Solution {
+
     public TreeNode invertTree(TreeNode root) {
-        mirror(root);
+        if(root == null) return null;
+
+        TreeNode leftS = invertTree(root.left);
+        TreeNode rightS = invertTree(root.right);
+
+        root.left = rightS;
+        root.right = leftS;
+        
         return root;
     }
 
-    public void mirror(TreeNode root){
-        if(root == null) return;
+    // public TreeNode invertTree(TreeNode root) {
+    //     mirror(root);
+    //     return root;
+    // }
 
-        TreeNode temp = root.left;
-        root.left = root.right;
-        root.right = temp;
+    // public void mirror(TreeNode root){
+    //     if(root == null) return;
 
-        mirror(root.left);
-        mirror(root.right);
-    }
+    //     TreeNode temp = root.left;
+    //     root.left = root.right;
+    //     root.right = temp;
+
+    //     mirror(root.left);
+    //     mirror(root.right);
+    // }
 }
